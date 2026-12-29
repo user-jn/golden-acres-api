@@ -18,14 +18,23 @@ public class CategoryService
 
     public List<Category> getAllCategories()
     {
-        // get all categories
-        return null;
+        // get all categories -old
+        // return null;
+
+
+        // retrieve every category from the database - new implementation
+        return categoryRepository.findAll();
     }
 
     public Category getById(int categoryId)
     {
         // get category by id
-        return null;
+        // return null;
+
+        // Find the requested category or return null - new implementation
+        // if the category does not exist
+        return categoryRepository.findById(categoryId)
+                .orElse(null);
     }
 
     public Category create(Category category)
