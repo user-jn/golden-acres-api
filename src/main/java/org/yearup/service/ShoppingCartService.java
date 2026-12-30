@@ -1,6 +1,7 @@
 package org.yearup.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RestController;
 import org.yearup.models.ShoppingCart;
 import org.yearup.repository.ShoppingCartRepository;
 
@@ -86,4 +87,41 @@ public class ShoppingCartService
 
             return true;
         }
+            // update quantity method
+            @Transactional
+            public boolean updateQuantity(int userId, int productId, int quantity) {
+                // reject invalid quantities
+                if (quantity < 1) {
+                    throw new IllegalArgumentException(
+                            "Quantity must be at least 1");
+                }
+
+                // find the existing cart item
+                CartItem cartItem = shoppingCartRepository
+                        .findByUserIdAndProductId(userId, productId);
+
+                // the item must already exist in the cart
+                if (cartItem == null) {
+                    return false;
+                }
+
+                // replace the quantity
+                cartItem.setQuantity(quantity);
+
+                // save the updated cart item
+                shoppingCartRepository.save(cartItem);
+
+                return true;
+            }
+
+
+
+            @Transactional
+            public void clearCart(int userId)
+            {
+                // delete all cart items belonging to the current user
+                shoppingCartRepository.deleteByUserId(userId);
+            }
+
+
 }
