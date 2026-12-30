@@ -92,4 +92,111 @@ public class ShoppingCartServiceTest {
 
 
     }
+
+    // adding shopping cart functionality tests
+    // test - add a new product
+
+    @Test
+    void addProduct_shouldCreateNewCartItem()
+    {
+        // arrange
+        ShoppingCartRepository repository =
+                mock(ShoppingCartRepository.class);
+
+        ProductService productService =
+                mock(ProductService.class);
+
+        ShoppingCartService service =
+                new ShoppingCartService(repository, productService);
+
+        Product bananas = new Product();
+        bananas.setProductId(1);
+
+        when(productService.getById(1))
+                .thenReturn(bananas);
+
+        // product is not already in the customer's cart
+        when(repository.findByUserIdAndProductId(4, 1))
+                .thenReturn(null);
+
+        // act
+        boolean actual = service.addProduct(4, 1);
+
+        // assert
+        assertTrue(actual);
+
+        // interesting code - argThat() lets us verify that the object being saved contains the correct user ID, product ID, and quantity.
+        verify(repository).save(argThat(item ->
+                item.getUserId() == 4 &&
+                        item.getProductId() == 1 &&
+                        item.getQuantity() == 1));
+
+    }
+
+    // test - increase the quantity
+    @Test
+    void addProduct_shouldIncreaseExistingQuantity()
+    {
+        // arrange
+        ShoppingCartRepository repository =
+                mock(ShoppingCartRepository.class);
+
+        ProductService productService =
+                mock(ProductService.class);
+
+        ShoppingCartService service =
+                new ShoppingCartService(repository, productService);
+
+        Product bananas = new Product();
+        bananas.setProductId(1);
+
+        CartItem existing = new CartItem();
+        existing.setCartItemId(1);
+        existing.setUserId(4);
+        existing.setProductId(1);
+        existing.setQuantity(1);
+
+        when(productService.getById(1))
+                .thenReturn(bananas);
+
+        when(repository.findByUserIdAndProductId(4, 1))
+                .thenReturn(existing);
+
+        // act
+        boolean actual = service.addProduct(4, 1);
+
+        // assert
+        assertTrue(actual);
+        assertEquals(2, existing.getQuantity());
+
+        verify(repository).save(existing);
+    }
+
+    // test - reject and invalid input
+    @Test
+    void addProduct_shouldRejectNonexistentProduct()
+    {
+        // arrange
+        ShoppingCartRepository repository =
+                mock(ShoppingCartRepository.class);
+
+        ProductService productService =
+                mock(ProductService.class);
+
+        ShoppingCartService service =
+                new ShoppingCartService(repository, productService);
+
+        when(productService.getById(9999))
+                .thenReturn(null);
+
+        // act
+        boolean actual = service.addProduct(4, 9999);
+
+        // assert
+        assertFalse(actual);
+
+        // also nothing should be saved
+        verify(repository, never()).save(any(CartItem.class));
+    }
 }
+

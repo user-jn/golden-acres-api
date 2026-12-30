@@ -54,5 +54,10 @@ public class ShoppingCartService
         return cart;
     }
 
+        //
+        public boolean addProduct(int userId, int productId)
+        {
+            return false;
+        }
 
 }
