@@ -40,17 +40,32 @@ public class CategoryService
     public Category create(Category category)
     {
         // create a new category
-        return null;
+        category.setCategoryId(0);
+
+        return categoryRepository.save(category);
     }
 
     public Category update(int categoryId, Category category)
     {
         // update category and return the updated category
-        return null;
+
+        // retrieve the original category
+        Category existing = categoryRepository
+                .findById(categoryId)
+                .orElseThrow();
+
+        // copy the new information
+        existing.setName(category.getName());
+        existing.setDescription(category.getDescription());
+
+        // save and return the updated category
+        return categoryRepository.save(existing);
     }
 
     public void delete(int categoryId)
     {
         // delete category
+        categoryRepository.deleteById(categoryId);
+
     }
 }
