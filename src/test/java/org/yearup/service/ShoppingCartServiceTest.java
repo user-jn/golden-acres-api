@@ -198,5 +198,113 @@ public class ShoppingCartServiceTest {
         // also nothing should be saved
         verify(repository, never()).save(any(CartItem.class));
     }
-}
 
+    // new tests for shopping cart
+    // test 1 - update quantity
+    @Test
+    void updateQuantity_shouldUpdateExistingItem()
+    {
+        // arrange
+        ShoppingCartRepository repository =
+                mock(ShoppingCartRepository.class);
+
+        ProductService productService =
+                mock(ProductService.class);
+
+        ShoppingCartService service =
+                new ShoppingCartService(repository, productService);
+
+        CartItem existing = new CartItem();
+        existing.setUserId(4);
+        existing.setProductId(1);
+        existing.setQuantity(2);
+
+        when(repository.findByUserIdAndProductId(4, 1))
+                .thenReturn(existing);
+
+        // act
+        boolean actual = service.updateQuantity(4, 1, 5);
+
+
+        // assert
+        assertTrue(actual);
+        assertEquals(5, existing.getQuantity());
+
+        verify(repository).save(existing);
+    }
+
+
+    // test 2 - reject a missing cart item
+    @Test
+    void updateQuantity_shouldRejectMissingCartItem()
+    {
+        // arrange
+        ShoppingCartRepository repository =
+                mock(ShoppingCartRepository.class);
+
+        ProductService productService =
+                mock(ProductService.class);
+
+        ShoppingCartService service =
+                new ShoppingCartService(repository, productService);
+
+        when(repository.findByUserIdAndProductId(4, 1))
+                .thenReturn(null);
+
+        // act
+        boolean actual = service.updateQuantity(4, 1, 5);
+
+
+        // assert
+        assertFalse(actual);
+
+        verify(repository).findByUserIdAndProductId(4, 1);
+        verify(repository, never()).save(any(CartItem.class));
+
+    }
+
+    // test 3 - reject invalid quantities
+    @Test
+    void updateQuantity_shouldRejectInvalidQuantity()
+    {
+        // arrange
+        ShoppingCartRepository repository =
+                mock(ShoppingCartRepository.class);
+
+        ProductService productService =
+                mock(ProductService.class);
+
+        ShoppingCartService service =
+                new ShoppingCartService(repository, productService);
+
+        // act and assert
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.updateQuantity(4, 1, -5));
+
+        verify(repository, never()).save(any(CartItem.class));
+    }
+
+    // test 4 - clear the cart
+    @Test
+    void clearCart_shouldDeleteUsersCartItems()
+    {
+
+        // arrange
+        ShoppingCartRepository repository =
+                mock(ShoppingCartRepository.class);
+
+        ProductService productService =
+                mock(ProductService.class);
+
+        ShoppingCartService service =
+                new ShoppingCartService(repository, productService);
+
+        // act
+        service.clearCart(4);
+
+        // assert
+        verify(repository).deleteByUserId(4);
+
+    }
+}

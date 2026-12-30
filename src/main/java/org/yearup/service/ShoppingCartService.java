@@ -86,4 +86,13 @@ public class ShoppingCartService
 
             return true;
         }
+            // placeholder method before commiting to functionality
+            public boolean updateQuantity(int userId, int productId, int quantity)
+            {
+                return false;
+            }
+            // method
+            public void clearCart(int userId)
+            {
+    }
 }
