@@ -18,4 +18,15 @@ public class ProfileService
     {
         return profileRepository.save(profile);
     }
+    // NEW: Retrieve a customer's profile
+    public Profile getByUserId(int userId)
+    {
+        return null;
+    }
+
+    // NEW: Update a customer's profile
+    public Profile update(int userId, Profile profile)
+    {
+        return null;
+    }
 }
