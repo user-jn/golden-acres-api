@@ -12,8 +12,7 @@ import static org.mockito.Mockito.*;
 
 public class CategoryServiceTest {
     @Test
-    void getAllCategories_shouldReturnAllCategories()
-    {
+    void getAllCategories_shouldReturnAllCategories() {
         // arrange: create mock repository
         CategoryRepository repository =
                 mock(CategoryRepository.class);
@@ -71,8 +70,7 @@ public class CategoryServiceTest {
     }
 
     @Test
-    void getById_shouldReturnNullWhenCategoryDoesNotExist()
-    {
+    void getById_shouldReturnNullWhenCategoryDoesNotExist() {
 
         // arrange
         CategoryRepository repository =
@@ -91,4 +89,95 @@ public class CategoryServiceTest {
         assertNull(actual);
         verify(repository).findById(9999);
     }
-}
+
+    @Test
+    void create_shouldSaveNewCategory() {
+        // arrange
+        CategoryRepository repository =
+                mock(CategoryRepository.class);
+
+        CategoryService service =
+                new CategoryService(repository);
+
+        // new category submitted by the administrator
+        Category category =
+                new Category(0, "Local Honey", "Locally produced honey");
+
+        // simulate the database assigning an ID
+
+        Category saved =
+                new Category(4, "Local Honey", "Locally produced honey");
+
+        when(repository.save(category)).thenReturn(saved);
+
+        // act
+        Category actual = service.create(category);
+
+
+        // assert
+        assertNotNull(actual);
+        assertEquals(4, actual.getCategoryId());
+        assertEquals("Local Honey", actual.getName());
+
+        verify(repository).save(category);
+    }
+
+    @Test
+    void update_shouldSaveUpdatedCategory()
+    {
+
+        // arrange
+        CategoryRepository repository =
+                mock(CategoryRepository.class);
+
+        CategoryService service =
+                new CategoryService(repository);
+
+        // original category
+        Category existing =
+                new Category(4, "Local Honey", "Fresh honey");
+
+        // new information submitted by the administrator
+        Category updated =
+                new Category(0, "Organic Honey", "Locally sourced organic honey");
+
+        when(repository.findById(4))
+                .thenReturn(Optional.of(existing));
+
+        when(repository.save(existing))
+                .thenReturn(existing);
+
+        // act
+        Category actual = service.update(4, updated);
+
+        // assert
+        assertNotNull(actual);
+        assertEquals(4, actual.getCategoryId());
+        assertEquals("Organic Honey", actual.getName());
+        assertEquals("Locally sourced organic honey",
+                actual.getDescription());
+
+        verify(repository).save(existing);
+    }
+
+
+    @Test
+    void delete_shouldRemoveCategory()
+    {
+        // arrange
+        CategoryRepository repository =
+                mock(CategoryRepository.class);
+
+        CategoryService service =
+                new CategoryService(repository);
+
+
+        // act
+        service.delete(4);
+
+        // assert
+        verify(repository).deleteById(4);
+
+    }
+ }
+
