@@ -8,6 +8,8 @@ import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCartItem;
 
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
@@ -54,10 +56,34 @@ public class ShoppingCartService
         return cart;
     }
 
-        //
-        public boolean addProduct(int userId, int productId)
-        {
-            return false;
-        }
+        @Transactional
+        public boolean addProduct(int userId, int productId) {
+            // make sure the product exists
+            if (productService.getById(productId) == null)
+            {
+                return false;
+            }
+            // check if the product is already in the user's cart
+            CartItem cartItem = shoppingCartRepository
+                    .findByUserIdAndProductId(userId, productId);
+            if (cartItem == null)
+            {
+                // create a new cart item
+                cartItem = new CartItem();
 
+                cartItem.setUserId(userId);
+                cartItem.setProductId(productId);
+                cartItem.setQuantity(1);
+            }
+            else
+            {
+                // increase the existing quantity by one
+                cartItem.setQuantity(cartItem.getQuantity() + 1);
+            }
+
+            // then save the new or updated cart items
+            shoppingCartRepository.save(cartItem);
+
+            return true;
+        }
 }
