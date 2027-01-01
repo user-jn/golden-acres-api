@@ -53,7 +53,7 @@ public class Order {
         this.zip = profile.getZip();
     }
 
-        public int getOrderID()
+        public int getOrderId()
         {
             return orderID;
         }
