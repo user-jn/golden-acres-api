@@ -1,167 +1,276 @@
+
 # Golden Acres Farmers Market
 
-> Fresh from the farm.
+*Fresh from the farm.*
+
+Golden Acres is a full-stack e-commerce application developed
+for my Year Up United Java Application Development Capstone 3.
+
+The application allows customers to browse grocery products,
+filter search results, manage their shopping carts, update their
+profiles, and complete orders. Administrators can manage products
+and categories through secured REST API endpoints.
+
+Golden Acres was built using the instructor-provided Grocery Store
+starter project and retains its original database schema and
+62 initial products.
 
 ![Golden Acres Storefront](docs/screenshots/final/home.png.png)
 
-## About the Project
+## Table of Contents
 
-Golden Acres is a farmers market e-commerce application
-developed for my Year Up United Capstone 3 project.
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Application Architecture](#application-architecture)
+- [Database Design](#database-design)
+- [Getting Started](#getting-started)
+- [REST API Endpoints](#rest-api-endpoints)
+- [Authentication and Authorization](#authentication-and-authorization)
+- [Bug Fixes](#bug-fixes)
+- [Interesting Code](#interesting-code)
+- [Testing](#testing)
+- [Screenshots](#screenshots)
+- [Project Management](#project-management)
+- [Documentation](#documentation)
+- [Future Improvements](#future-improvements)
+- [Lessons Learned](#lessons-learned)
+- [Acknowledgments](#acknowledgments)
 
-The application was built by extending the supplied Grocery
-Store starter project. The original database and product
-catalog were retained, while the backend functionality
-was improved and the frontend was customized with the
-Golden Acres brand.
+## Project Overview
 
-Customers can browse products, filter by category and price,
-manage their shopping carts, update their profiles and
-place orders.
+The objective of this project was to complete and improve an
+existing Spring Boot REST API while practicing backend development,
+database management, testing, security, and version control.
 
-Administrators can manage product and category information
-through secured REST API endpoints.
+Rather than building an entirely new database, I personalized
+the provided Grocery Store application into Golden Acres,
+a farmers market-inspired online store.
 
-## Project Repositories
+The project consists of two separate repositories:
 
-| Repository | Description |
-|------------|-------------|
-| [Golden Acres API](https://github.com/user-jn/golden-acres-api) | Spring Boot REST API and database integration |
-| [Golden Acres Client](https://github.com/user-jn/golden-acres-client) | HTML, CSS and JavaScript storefront |
-| [Project Board](https://github.com/users/user-jn/projects/5/views/1) | Project planning, issues and progress tracking |
-
-## Technology Stack
-
-### Backend
-
-- Java 17
-- Spring Boot
-- Spring Data JPA
-- Hibernate
-- Spring Security
-- JWT Authentication
-- MySQL
-- Maven
-
-### Frontend
-
-- HTML
-- CSS
-- JavaScript
-- Bootstrap
-- Axios
-- Mustache
-
-### Development and Testing
-
-- IntelliJ IDEA
-- MySQL Workbench
-- Insomnia
-- JUnit
-- Mockito
-- Git and GitHub
-- Mermaid
+- [Golden Acres Backend API](https://github.com/user-jn/golden-acres-api)
+- [Golden Acres Frontend](https://github.com/user-jn/golden-acres-client)
 
 ## Features
 
-### Required Features
+### Customer Features
 
-- Retrieve all product categories.
-- Retrieve individual categories.
-- Retrieve products by category.
-- Administrator-only category creation, updates and deletion.
-- Corrected incomplete product search results.
-- Corrected product stock update persistence.
-- Role-based authorization.
-- Automated unit testing and manual API testing.
+- Register and log in
+- Browse available products
+- Browse product categories
+- Filter products by category
+- Filter products by minimum and maximum price
+- Filter products by subcategory
+- Add products to a shopping cart
+- Update shopping cart quantities
+- Clear the shopping cart
+- View and update customer profile information
+- Complete checkout
+- View the Golden Acres Our Story page
 
-### Optional Features
+### Administrator Features
 
-- Persistent shopping carts.
-- Add products to a shopping cart.
-- Increment existing product quantities.
-- Update shopping cart quantities.
-- Clear a shopping cart.
-- View and update customer profiles.
-- Create orders from shopping carts.
-- Persist order line items.
-- Clear the cart after successful checkout.
-- Golden Acres storefront customization.
-- Our Story page.
+- Create products
+- Update products
+- Delete products
+- Create categories
+- Update categories
+- Delete categories
+
+### Security Features
+
+- JWT authentication
+- Role-based authorization
+- Administrator-only product and category modifications
+- Authenticated shopping cart operations
+- Authenticated customer profile operations
+- Authenticated checkout
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Java 17 | Backend programming language |
+| Spring Boot | REST API development |
+| Spring Data JPA | Database persistence |
+| Spring Security | Authentication and authorization |
+| JWT | Token-based authentication |
+| MySQL | Relational database |
+| Maven | Dependency management and build automation |
+| JUnit | Automated testing |
+| Mockito | Service-layer unit testing |
+| Insomnia | REST API testing |
+| HTML | Website structure |
+| CSS | Website styling |
+| JavaScript | Frontend functionality |
+| Bootstrap | Frontend components |
+| Axios | HTTP requests |
+| Mustache | Dynamic HTML templates |
+| Git and GitHub | Version control and project management |
+| IntelliJ IDEA | Development environment |
 
 ## Application Architecture
 
-Golden Acres follows a layered client-server architecture.
+Golden Acres follows a layered architecture that separates
+HTTP requests, business logic, database operations, and models.
 
 ```mermaid
 flowchart TD
-    A[Golden Acres Client] --> C[Spring Security and JWT]
-    B[Insomnia API Tests] --> C
+    A[Golden Acres Website] --> C[Spring Security]
+    B[Insomnia API Client] --> C
     C --> D[Controllers]
-    D <--> E[Services]
-    E <--> F[Spring Data JPA Repositories]
-    F <--> G[(MySQL grocerystore)]
+    D --> E[Services]
+    E --> F[Repositories]
+    F --> G[(MySQL Database)]
 ```
 
-The frontend communicates with the backend through HTTP
-requests and JSON responses.
+### Layer Responsibilities
 
-Controllers handle incoming requests and delegate business
-logic to service classes. Services work with repositories
-to retrieve and persist data.
+| Layer | Responsibility |
+| --- | --- |
+| Controllers | Handle HTTP requests and responses |
+| Services | Implement application business logic |
+| Repositories | Retrieve and persist database records |
+| Models | Represent application data and entities |
+| Security | Handle authentication and authorization |
 
-Separating these responsibilities makes the application
-easier to understand, test and maintain.
+This separation makes the application easier to maintain,
+test, and extend.
 
-### Design Documentation
+## Database Design
 
-- [Application Architecture and Checkout Workflow](docs/ARCHITECTURE.md)
-- [UML Class Diagrams](docs/diagrams/UML.md)
-- [Database Entity Relationship Diagram](docs/diagrams/ERD.md)
+The application uses the instructor-provided `grocerystore`
+MySQL database.
 
-## Database
+The original database schema was retained to maintain
+compatibility with the starter application.
 
-The application uses the original grocerystore MySQL
-database with 62 initial products across three categories:
-
-- Fresh Produce
-- Dairy & Eggs
-- Pantry Staples
-
-The database contains seven tables:
+### Database Tables
 
 | Table | Purpose |
-|-------|---------|
-| users | User accounts and roles |
-| profiles | Customer contact and shipping information |
-| categories | Product categories |
-| products | Product details, pricing and inventory |
-| shopping_cart | Persistent shopping cart items |
-| orders | Completed customer orders |
-| order_line_items | Individual products within an order |
+| --- | --- |
+| users | Stores customer and administrator accounts |
+| profiles | Stores customer contact and shipping information |
+| categories | Stores product categories |
+| products | Stores product information |
+| shopping_cart | Stores customer shopping cart items |
+| orders | Stores completed orders |
+| order_line_items | Stores individual purchased products |
 
-The original database schema was retained to support
-the required and optional capstone functionality.
+```mermaid
+erDiagram
+    USERS ||--o| PROFILES : owns
+    USERS ||--o{ SHOPPING_CART : contains
+    USERS ||--o{ ORDERS : places
+    CATEGORIES ||--o{ PRODUCTS : contains
+    PRODUCTS ||--o{ SHOPPING_CART : references
+    ORDERS ||--o{ ORDER_LINE_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_LINE_ITEMS : references
+```
 
-## API Endpoints
+Additional database documentation is available in the
+[Entity Relationship Diagram](docs/diagrams/ERD.md).
 
-Base URL:
+## Getting Started
+
+### Prerequisites
+
+- Java 17
+- MySQL Server
+- Git
+- IntelliJ IDEA or another Java IDE
+- Insomnia
+- A web browser
+
+### 1. Clone the Backend
+
+```bash
+git clone https://github.com/user-jn/golden-acres-api.git
+cd golden-acres-api
+```
+
+### 2. Configure the Database
+
+For a new installation, execute the provided SQL script:
+
+```text
+database/create_database_grocerystore.sql
+```
+
+The script creates the original Grocery Store database and
+populates it with starter data.
+
+Warning: The initialization script can recreate the database.
+Do not execute it against an existing database containing
+information that you want to keep.
+
+### 3. Configure Environment Variables
+
+Configure the environment variables required by
+`src/main/resources/application.properties`.
+
+| Variable | Purpose |
+| --- | --- |
+| DB_NAME | Database name: grocerystore |
+| DB_PORT | Local MySQL server port |
+| DB_USERNAME | MySQL username |
+| DB_PASSWORD | MySQL password |
+| JWT_SECRET | Private JWT signing secret |
+
+MySQL credentials and JWT secrets should remain private
+and must not be committed to GitHub.
+
+### 4. Run the Backend
+
+Open the project in IntelliJ and run:
+
+```text
+ECommerceApplication.java
+```
+
+Alternatively, on Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+The REST API runs at:
 
 ```text
 http://localhost:8080
 ```
 
+### 5. Run the Frontend
+
+Clone the frontend repository separately:
+
+```bash
+git clone https://github.com/user-jn/golden-acres-client.git
+```
+
+Open the frontend project in IntelliJ.
+
+Verify that `js/config.js` points to the running backend API.
+
+Open `index.html` using IntelliJ's browser integration.
+
+Both the backend application and MySQL server must be
+running for the website to function correctly.
+
+## REST API Endpoints
+
 ### Authentication
 
 | Method | Endpoint | Access |
-|--------|----------|--------|
+| --- | --- | --- |
 | POST | /register | Public |
 | POST | /login | Public |
 
 ### Categories
 
 | Method | Endpoint | Access |
-|--------|----------|--------|
+| --- | --- | --- |
 | GET | /categories | Public |
 | GET | /categories/{id} | Public |
 | GET | /categories/{id}/products | Public |
@@ -172,7 +281,7 @@ http://localhost:8080
 ### Products
 
 | Method | Endpoint | Access |
-|--------|----------|--------|
+| --- | --- | --- |
 | GET | /products | Public |
 | GET | /products/{id} | Public |
 | POST | /products | Admin |
@@ -181,23 +290,23 @@ http://localhost:8080
 
 ### Product Search Parameters
 
-| Parameter | Purpose |
-|-----------|---------|
+| Parameter | Description |
+| --- | --- |
 | cat | Filter by category ID |
-| minPrice | Minimum product price |
-| maxPrice | Maximum product price |
+| minPrice | Filter by minimum price |
+| maxPrice | Filter by maximum price |
 | subCategory | Filter by product subcategory |
 
 Example:
 
-```http
-GET /products?cat=1&minPrice=2&maxPrice=5
+```text
+GET /products?cat=1&minPrice=2&maxPrice=10
 ```
 
 ### Shopping Cart
 
 | Method | Endpoint | Access |
-|--------|----------|--------|
+| --- | --- | --- |
 | GET | /cart | Authenticated |
 | POST | /cart/products/{id} | Authenticated |
 | PUT | /cart/products/{id} | Authenticated |
@@ -206,106 +315,75 @@ GET /products?cat=1&minPrice=2&maxPrice=5
 ### Customer Profile
 
 | Method | Endpoint | Access |
-|--------|----------|--------|
+| --- | --- | --- |
 | GET | /profile | Authenticated |
 | PUT | /profile | Authenticated |
 
 ### Checkout
 
 | Method | Endpoint | Access |
-|--------|----------|--------|
+| --- | --- | --- |
 | POST | /orders | Authenticated |
 
-The checkout endpoint creates an order using the
-authenticated customer's shopping cart and profile.
+## Authentication and Authorization
 
-It saves the order and its line items before clearing
-the customer's shopping cart.
+Golden Acres uses Spring Security and JSON Web Tokens
+to protect application resources.
 
-## Security
+After logging in, the customer receives a JWT that can
+be included in subsequent authenticated requests.
 
-Golden Acres uses Spring Security and JWT authentication
-to protect application endpoints.
+```text
+Authorization: Bearer YOUR_TOKEN
+```
 
-Public users can browse products and categories.
+### HTTP Status Codes
 
-Authenticated customers can manage their own shopping
-carts, view and update their profiles, and place orders.
+| Status | Meaning |
+| --- | --- |
+| 200 OK | Request completed successfully |
+| 201 Created | Resource created successfully |
+| 204 No Content | Successful request without a response body |
+| 400 Bad Request | Invalid request |
+| 401 Unauthorized | Authentication is required |
+| 403 Forbidden | User does not have sufficient permissions |
+| 404 Not Found | Requested resource does not exist |
 
-Administrators have permission to create, update and
-delete products and categories.
+### Authorization Testing
 
-Database credentials and JWT signing secrets are
-configured through environment variables rather than
-published in the repository.
+Regular customers are prevented from performing
+administrator-only operations.
 
-## Application Screenshots
+![Protected Product Creation](docs/screenshots/final/create.protected.png)
 
-### Storefront
-
-![Storefront](docs/screenshots/final/home.png.png)
-
-The Golden Acres storefront allows customers to browse
-the product catalog and filter products by category,
-price and subcategory.
-
-### Our Story
-
-![Our Story](docs/screenshots/final/our-story-1.png.png)
-
-A customized page introducing the Golden Acres
-farmers market concept.
-
-### Shopping Cart
-
-![Shopping Cart](docs/screenshots/final/cart-1.png.png)
-
-Customers can view products in their shopping cart
-and proceed to checkout.
-
-### Customer Profile
-
-![Customer Profile](docs/screenshots/final/profile-1.png.png)
-
-Authenticated customers can manage their contact
-and shipping information.
+![Protected Product Update](docs/screenshots/final/userscantupdate(adminonly).png)
 
 ## Bug Fixes
 
-### Bug 1 - Incomplete Product Search Results
+### Bug 1 - Product Search Leaves Products Out
 
-The original search implementation incorrectly filtered
-products based on whether they were featured.
+The original product search method included an unnecessary
+filter that excluded products that were not marked as featured.
 
-This caused non-featured products to be excluded from
-otherwise valid search results.
+A featured product should be highlighted by the store,
+but non-featured products should still appear in search results.
 
-I removed the unnecessary featured-product filter while
-preserving category, price and subcategory filtering.
+I reproduced the problem using a unit test containing
+both a featured and a non-featured product.
 
-I also created a regression test using featured and
-non-featured products to verify that both could be returned.
+After removing the featured filter, the search method
+returned products matching the actual search criteria.
 
-### Bug 2 - Product Stock Updates Not Persisting
+### Bug 2 - Product Updates Do Not Fully Save
 
-The original product update method did not copy the
-updated stock value onto the existing product entity.
+The original product update method did not copy the new
+stock quantity into the existing product.
 
-The request appeared successful, but the stock value
-stored in the database remained unchanged.
+As a result, an administrator could submit an updated stock
+quantity without the change being saved.
 
-I reproduced the issue using a unit test and corrected
-the update method to include the new stock quantity.
-
-![Product Stock Bug Fix](docs/screenshots/final/capstonebugupdatestockfix.png)
-
-## Interesting Piece of Code
-
-One of the most interesting parts of this project was
-identifying and fixing the product stock update bug.
-
-Inside ProductService.java, the following logic ensures
-that the updated stock quantity is saved:
+The solution was to update the existing product's stock
+before saving it through the repository.
 
 ```java
 existing.setStock(product.getStock());
@@ -313,257 +391,313 @@ existing.setStock(product.getStock());
 return productRepository.save(existing);
 ```
 
-The first statement copies the updated stock quantity
-from the incoming product into the existing entity.
+A unit test was created to verify that the stock quantity
+changed from 100 to 77 while preserving the original product ID.
 
-The second statement saves the updated entity through
-the ProductRepository.
+#### Before the Fix
 
-Although the change was small, it demonstrated how an
-API can return a successful response while still failing
-to persist all submitted information.
+![Product Stock Bug](docs/screenshots/final/capstonebugProductStock.png)
 
-I used a unit test to reproduce the incorrect behavior
-before implementing the fix and verifying the corrected
-result.
+#### After the Fix
 
-This helped me understand the importance of testing the
-actual persisted data rather than relying only on HTTP
-status codes.
+![Product Stock Fix](docs/screenshots/final/capstonebugupdatestockfix.png)
 
-### Another Interesting Implementation - Checkout
+## Interesting Code
 
-The checkout service coordinates multiple parts of
-the application:
+### Dynamic Product Filtering
+
+One of the most interesting parts of the project was
+implementing product filtering using Java Streams.
+
+```java
+public List<Product> search(
+        Integer categoryId,
+        BigDecimal minPrice,
+        BigDecimal maxPrice,
+        String subCategory)
+{
+    List<Product> products = categoryId != null
+            ? productRepository.findByCategoryId(categoryId)
+            : productRepository.findAll();
+
+    return products.stream()
+            .filter(p -> minPrice == null
+                    || p.getPrice().compareTo(minPrice) >= 0)
+            .filter(p -> maxPrice == null
+                    || p.getPrice().compareTo(maxPrice) <= 0)
+            .filter(p -> subCategory == null
+                    || subCategory.equalsIgnoreCase(p.getSubCategory()))
+            .toList();
+}
+```
+
+This method supports multiple optional search filters.
+
+If a customer does not provide a filter, that condition
+does not restrict the search results.
+
+For example, a customer can search by category, price range,
+subcategory, or a combination of these options.
+
+I found this interesting because a single method can support
+different customer searches without creating a separate
+method for every possible combination of filters.
+
+### Transactional Checkout
+
+Checkout was another important part of the project because
+it involves multiple related database operations.
+
+The checkout process:
 
 1. Retrieves the authenticated customer's shopping cart.
-2. Retrieves the customer's shipping profile.
-3. Creates an order.
-4. Saves an order line item for each cart product.
-5. Clears the shopping cart after successful checkout.
+2. Verifies that the shopping cart is not empty.
+3. Retrieves the customer's profile.
+4. Creates an order containing shipping information.
+5. Saves the individual order line items.
+6. Clears the shopping cart.
+7. Returns the completed order.
 
-The checkout operation uses transactional service logic
-to group related database operations.
+```mermaid
+flowchart TD
+    A[Customer Checkout] --> B[Retrieve Shopping Cart]
+    B --> C{Cart Empty?}
+    C -->|Yes| D[Reject Checkout]
+    C -->|No| E[Retrieve Customer Profile]
+    E --> F[Create Order]
+    F --> G[Save Order Line Items]
+    G --> H[Clear Shopping Cart]
+    H --> I[Return Completed Order]
+```
 
-This also preserves historical product prices and shipping
-information rather than depending only on the customer's
-current profile or the product's current price.
+The checkout service uses Spring's transactional support
+to keep related database operations together.
 
-![Checkout Verification](docs/screenshots/final/checkout-success.png)
+Order line items preserve the purchase price, and the order
+preserves the customer's shipping information at checkout.
 
-![Database Verification](docs/screenshots/final/checkout-database-verification.png)
+This allows an order to retain its original information
+even if products or customer profiles are updated later.
 
 ## Testing
 
-Testing was performed throughout development rather
-than only after the application was completed.
+Testing was performed throughout development rather than
+only after implementing the application.
 
-### Automated Java Tests
+### Automated Testing
 
-The test suite covers the following areas:
+The project uses JUnit and Mockito to test
+repository and service behavior.
 
-| Test Class | Purpose |
-|------------|---------|
-| ProductRepositoryTest | Repository data retrieval |
-| ProductSearchTest | Product search regression testing |
-| ProductUpdateTest | Product stock update regression testing |
-| CategoryServiceTest | Category retrieval and management |
-| ShoppingCartServiceTest | Cart retrieval, addition, updates and clearing |
-| ProfileServiceTest | Customer profile retrieval and updates |
-| OrderServiceTest | Checkout and error handling |
+Tests cover:
 
-Run all Java tests on Windows:
+- Product search
+- Product stock updates
+- Category retrieval
+- Category management
+- Shopping cart retrieval
+- Adding shopping cart items
+- Updating shopping cart quantities
+- Clearing shopping carts
+- Customer profile retrieval
+- Customer profile updates
+- Successful checkout
+- Empty cart checkout
+- Missing customer profiles
+- Checkout save failures
+
+To run the automated tests on Windows:
 
 ```powershell
 .\mvnw.cmd clean test
 ```
 
-![Java Test Results](docs/screenshots/final/java-test-results.png.png)
+![Automated Java Tests](docs/screenshots/final/java-test-results.png.png)
 
-### Insomnia Testing
+### REST API Testing
 
-The supplied Insomnia collection was used to verify:
+Insomnia was used to verify HTTP requests, response bodies,
+status codes, authentication, and authorization.
 
-- User registration and authentication.
-- Category retrieval and management.
-- Product search and filtering.
-- Product stock persistence.
-- Administrator permissions.
-- Shopping cart persistence and updates.
-- Customer profile management.
-- Order checkout.
+Testing included both successful requests and requests
+that were expected to fail.
 
-Expected authorization failures were also tested
-to confirm that protected operations could not be
-performed by unauthorized users.
+![Get All Categories](docs/screenshots/final/get-all-categories.png)
 
-Additional screenshots are available in the
-[testing evidence folder](docs/screenshots/final).
+![Products By Category](docs/screenshots/final/products-by-category.png)
 
-## Getting Started
+![Category Not Found](docs/screenshots/final/categories-not-found.png)
 
-### Prerequisites
+### Database Verification
 
-- Java 17 or a compatible supported JDK
-- MySQL Server
-- MySQL Workbench
-- IntelliJ IDEA
-- Git
-- Insomnia
-- A web browser
+MySQL Workbench was used to confirm that application
+operations persisted the expected database records.
 
-### 1. Clone the Backend Repository
+![Checkout Database Verification](docs/screenshots/final/checkout-database-verification.png)
 
-```bash
-git clone https://github.com/user-jn/golden-acres-api.git
-cd golden-acres-api
-```
+## Screenshots
 
-### 2. Initialize the Database
+### Golden Acres Storefront
 
-Open the following SQL script in MySQL Workbench:
+![Storefront](docs/screenshots/final/home.png.png)
 
-```text
-database/create_database_grocerystore.sql
-```
+### Our Story
 
-Execute the script to create the grocerystore database.
+The Our Story page introduces the Golden Acres brand
+and its farmers market theme.
 
-**Warning:** This initialization script drops and recreates
-the database. Only run it when setting up a fresh database
-or intentionally resetting existing data.
+![Our Story](docs/screenshots/final/our-story-1.png.png)
 
-### 3. Configure Environment Variables
+![Our Story Continued](docs/screenshots/final/our-story-2.png.png)
 
-Configure the following environment variables for
-the Spring Boot application.
+### Shopping Cart
 
-| Variable | Example or Purpose |
-|----------|--------------------|
-| DB_NAME | grocerystore |
-| DB_PORT | Your MySQL server port |
-| DB_USERNAME | Your MySQL username |
-| DB_PASSWORD | Your MySQL password |
-| JWT_SECRET | A securely generated Base64 signing secret |
+Customers can add products and manage quantities
+before completing checkout.
 
-Use your own database credentials and a private signing
-secret. Do not commit actual secrets to GitHub.
+![Shopping Cart](docs/screenshots/final/cart-1.png.png)
 
-### 4. Run the Backend
+![Shopping Cart Continued](docs/screenshots/final/cart-2-.png.png)
 
-Open the project in IntelliJ IDEA and run:
+### Customer Profile
 
-```text
-ECommerceApplication.java
-```
+Customers can manage their personal contact
+and shipping information.
 
-The application is available at:
+![Customer Profile](docs/screenshots/final/profile-1.png.png)
 
-```text
-http://localhost:8080
-```
+![Customer Profile Continued](docs/screenshots/final/profile-2.png.png)
 
-### 5. Clone the Frontend
+### Successful Checkout
 
-```bash
-git clone https://github.com/user-jn/golden-acres-client.git
-```
+![Checkout API Success](docs/screenshots/final/checkout-success.png)
 
-Open the frontend project separately in IntelliJ.
+![Shopping Cart After Checkout](docs/screenshots/final/cart-success-clear.png.png)
 
-Verify that js/config.js points to:
+## Project Management
 
-```javascript
-const config = {
-    baseUrl: 'http://localhost:8080'
-}
-```
+GitHub Projects was used to organize development into
+individual tasks, track progress, and manage project issues.
 
-Open index.html using IntelliJ's local web server.
+Development followed a feature-branch workflow:
 
-Alternatively, if Python is installed, run the following
-command inside the frontend directory:
-
-```powershell
-py -m http.server 5500
-```
-
-Open http://localhost:5500 in your browser.
-
-The Spring Boot backend must remain running while
-using the storefront.
-
-## Development Process
-
-The project was managed using GitHub Projects,
-feature issues, branches, meaningful commits and
-pull requests.
-
-My development process followed these steps:
-
-1. Review and understand the requirements.
-2. Plan the feature using the project board.
-3. Create a dedicated Git branch.
+1. Identify the requirement or problem.
+2. Create a GitHub issue.
+3. Create a dedicated branch.
 4. Write tests where appropriate.
-5. Implement the service-layer logic.
-6. Run automated tests.
-7. Connect the service to the controller.
-8. Verify API behavior using Insomnia.
-9. Commit the changes.
-10. Push the branch and merge through a pull request.
+5. Implement the functionality.
+6. Verify the implementation.
+7. Commit and push the changes.
+8. Create and merge a pull request.
 
-This process helped me work on individual features
-while maintaining a stable main development branch.
+### Project Issues
 
-![Project Board](docs/screenshots/final/project-board.png.png)
+| Issue | Task |
+| --- | --- |
+| #1 | Fix incomplete product search |
+| #2 | Fix product stock updates |
+| #3 | Initial project setup |
+| #4 | Implement category retrieval |
+| #5 | Implement administrator category management |
+| #6 | Customize Golden Acres branding |
+| #7 | Implement shopping cart retrieval and addition |
+| #8 | Implement shopping cart updates and clearing |
+| #9 | Implement customer profile management |
+| #10 | Implement order checkout |
+| #11 | Final project documentation |
 
-## What I Learned
+[View the Golden Acres Project Board](https://github.com/users/user-jn/projects/5/views/1)
 
-During this capstone, I improved my understanding of:
+![GitHub Project Board](docs/screenshots/final/project-board.png.png)
 
-- Layered Spring Boot application architecture.
-- REST API development.
-- Dependency injection.
-- Spring Data JPA repositories.
-- Database relationships.
-- Authentication and authorization.
-- Unit testing using JUnit and Mockito.
-- API testing using Insomnia.
-- Debugging and regression testing.
-- Transactional database operations.
-- Git branching and pull requests.
-- Frontend and backend integration.
+## Documentation
 
-One of my biggest takeaways was understanding
-why services should be implemented and tested
-independently before connecting them to controllers.
+Additional technical documentation is available below:
 
-This makes it easier to identify problems in business
-logic before introducing HTTP requests and frontend
-behavior.
+- [Application Architecture](docs/ARCHITECTURE.md)
+- [UML Class Diagram](docs/diagrams/UML.md)
+- [Entity Relationship Diagram](docs/diagrams/ERD.md)
+- [Requirements Checklist and Future Improvements](docs/REQUIREMENTS.md)
+- [OpenAPI Specification](openapi.yaml)
+- [Project Screenshots](docs/screenshots/final)
 
 ## Future Improvements
 
-Potential improvements for future versions include:
+The following features are proposed for future versions
+of Golden Acres.
 
-1. Inventory validation and stock management.
-2. Customer order history.
-3. Individual shopping cart item removal.
-4. Payment processing.
-5. Improved product search and product recommendations.
+| Priority | Improvement |
+| --- | --- |
+| 1 | Inventory validation and automatic stock deduction |
+| 2 | Customer order history |
+| 3 | Individual shopping cart item removal |
+| 4 | Payment processing |
+| 5 | Keyword searching, sorting, and pagination |
 
-These features are outside the scope of the current
-implementation and have not been presented as completed
-functionality.
+These improvements have not been implemented and are
+outside the current project scope.
+
+Additional implementation details and prioritization
+are available in the
+[Requirements Checklist](docs/REQUIREMENTS.md).
+
+### Current Limitations
+
+- Checkout does not process real payments.
+- Inventory is not automatically deducted during checkout.
+- Advanced concurrent inventory and cart operations
+  are not implemented.
+- Customer order history is not currently available.
+
+## Lessons Learned
+
+Throughout this project, I developed a better understanding
+of how the different layers of a full-stack application
+work together.
+
+One of the most important lessons was building and testing
+the service layer before connecting it to the controller.
+
+Since the controller depends on the service, verifying the
+business logic first helped me identify problems before
+testing the HTTP endpoints.
+
+I also learned how to reproduce bugs using automated tests,
+implement targeted fixes, and verify that existing
+functionality continued to work.
+
+Using GitHub issues, feature branches, meaningful commits,
+and pull requests helped me break a larger application
+into smaller and more manageable development tasks.
+
+This project strengthened my understanding of:
+
+- REST API development
+- Layered application architecture
+- Dependency injection
+- Java Streams
+- Database relationships
+- Spring Data JPA
+- Authentication and authorization
+- Unit testing
+- Transactional database operations
+- Git and GitHub workflows
 
 ## Acknowledgments
 
 This project was developed as part of the Year Up United
-Software Application Development program.
+Java Application Development program.
 
-The original e-commerce starter code, database scripts
-and frontend templates were provided through the program.
+The original Grocery Store starter application, database
+scripts, and Insomnia testing collection were provided
+by the instructor.
 
-Golden Acres was developed by extending the supplied
-application, implementing the capstone requirements,
-fixing existing bugs and personalizing the storefront.
+Golden Acres builds upon that foundation through bug fixes,
+additional backend functionality, frontend customization,
+testing, and project documentation.
+
+---
+
+**Golden Acres Farmers Market**
+
+*Fresh from the farm.*
